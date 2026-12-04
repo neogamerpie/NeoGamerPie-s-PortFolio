@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    const path = window.location.pathname;
+    const base = "/NeoGamerPie-s-PortFolio";
+    if (path === base + "/admin" || path === base + "/admin/") {
+      window.location.replace(base + "/#admin");
+    } else {
+      window.location.replace(base + "/");
+    }
+  </script>
+</head>
+<body>
+  Redirecting...
+</body>
+</html>
