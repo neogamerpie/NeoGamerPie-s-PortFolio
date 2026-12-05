@@ -162,3 +162,169 @@ nav a:hover {
     transition-duration: .01ms !important;
   }
 }
+
+/* ==============================
+   NEO PORTFOLIO ANIMATIONS
+============================== */
+
+/* Hero entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero .sub,
+.hero .actions,
+.hero .stats {
+  animation: fadeUp .8s ease both;
+}
+
+.hero h1 { animation-delay: .12s; }
+.hero .sub { animation-delay: .22s; }
+.hero .actions { animation-delay: .32s; }
+.hero .stats { animation-delay: .42s; }
+
+/* Portrait floating */
+@keyframes floatPortrait {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes portraitEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.portrait {
+  animation: portraitEnter 1s ease both,
+             floatPortrait 5s ease-in-out 1s infinite;
+}
+
+/* Orbit rotation */
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbit {
+  animation: orbitRotate 35s linear infinite;
+}
+
+/* Floating labels */
+@keyframes floatLabel {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.f1 { animation: floatLabel 4s ease-in-out infinite; }
+.f2 { animation: floatLabel 4s ease-in-out 1s infinite; }
+
+/* Service card hover */
+.services article {
+  transition: transform .35s ease,
+              border-color .35s ease,
+              box-shadow .35s ease;
+}
+
+.services article:hover {
+  transform: translateY(-8px);
+  border-color: #a855f7;
+  box-shadow: 0 15px 40px #a855f726;
+}
+
+/* Portfolio card hover */
+.card {
+  transition: transform .35s ease,
+              border-color .35s ease,
+              box-shadow .35s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #a855f7;
+  box-shadow: 0 12px 35px #a855f722;
+}
+
+/* Artwork hover */
+.art:after {
+  transition: transform .6s ease, border-color .4s ease;
+}
+
+.card:hover .art:after {
+  transform: translate(-15%, -50%) rotate(45deg) scale(1.15);
+  border-color: #d8b4feaa;
+}
+
+/* Buttons */
+.btn {
+  transition: transform .25s ease,
+              box-shadow .25s ease,
+              filter .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #a855f755;
+  filter: brightness(1.12);
+}
+
+.ghost:hover,
+.navbtn:hover {
+  border-color: var(--purple);
+  color: white;
+}
+
+/* Navigation links */
+nav a {
+  transition: color .25s ease;
+}
+
+nav a:hover {
+  color: #d8b4fe;
+}
+
+/* Scroll reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Project buttons */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px;
+}
+
+.project-actions .btn {
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
