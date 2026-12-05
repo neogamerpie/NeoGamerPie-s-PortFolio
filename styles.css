@@ -315,6 +315,8 @@ nav a:hover {
   text-decoration: none;
   cursor: pointer;
   text-align: center;
+   flex: 1;
+min-width: 130px;
 }
 
 /* Accessibility */
