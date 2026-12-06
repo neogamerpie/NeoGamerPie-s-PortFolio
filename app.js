@@ -34,6 +34,18 @@
   window.addEventListener("resize", updateProgress);
   updateProgress();
 
+  document.addEventListener("pointerdown", event => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const target = event.target.closest?.("a, button, .plan-card, .card, .services article");
+    if (!target) return;
+    const ripple = document.createElement("span");
+    ripple.className = "click-ripple";
+    ripple.style.left = event.clientX + "px";
+    ripple.style.top = event.clientY + "px";
+    document.body.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  }, { passive: true });
+
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const root = document.documentElement;
   const aura = document.getElementById("cursor-aura");
@@ -49,7 +61,7 @@
     }, { passive: true });
 
     document.addEventListener("pointermove", event => {
-      const card = event.target.closest?.(".card, .services article");
+      const card = event.target.closest?.(".card, .services article, .plan-card");
       if (!card) return;
       const rect = card.getBoundingClientRect();
       card.style.setProperty("--card-x", (event.clientX - rect.left) + "px");
@@ -94,7 +106,45 @@
 
   $("#placeholder-note").classList.add("hidden");
   window.NeoReveal?.($("#projects"));
-}function renderServices(){if(!services.length)return;$("#services-list").innerHTML=services.map((s,i)=>`<article><small>${String(i+1).padStart(2,"0")} / ${esc(s.price_label||"SERVICE")}</small><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></article>`).join("");window.NeoReveal?.($("#services-list"))}async function publicLoad() {
+}function renderServices(){
+  if(!services.length)return;
+  const groups=[
+    {key:"short-form",label:"Short-form",match:/reel|short|instagram|tiktok|vertical/i},
+    {key:"long-form",label:"Long-form",match:/long.?form|youtube|documentary|podcast|full.?length/i},
+    {key:"gaming",label:"Gaming",match:/gaming|gameplay|minecraft|bgmi|esports/i},
+    {key:"fitness",label:"Fitness",match:/gym|fitness|workout|trainer/i},
+    {key:"business",label:"Business",match:/business|brand|promo|advert|commercial/i}
+  ];
+  const buckets=new Map(groups.map(g=>[g.key,[]]));
+  const other=[];
+  services.forEach(service=>{
+    const text=[service.title,service.description,service.price_label].join(" ");
+    const group=groups.find(g=>g.match.test(text));
+    (group?buckets.get(group.key):other).push(service);
+  });
+  if(other.length)groups.push({key:"more",label:"More"});
+  const activeGroups=groups.filter(g=>g.key==="more"?other.length:buckets.get(g.key).length);
+  const markup=activeGroups.map((g,index)=>{
+    const items=g.key==="more"?other:buckets.get(g.key);
+    const cards=items.map((s,i)=>`<article class="plan-card"><div class="plan-card-top"><span class="plan-index">${String(i+1).padStart(2,"0")}</span><span class="plan-price">${esc(s.price_label||"CUSTOM QUOTE")}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><a class="plan-contact" href="https://wa.me/919166041623?text=Hi%21%20I%E2%80%99m%20interested%20in%20your%20${encodeURIComponent(s.title)}%20editing%20plan.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer">Discuss this plan <span>↗</span></a></article>`).join("");
+    return `<section class="plan-category" id="plan-${g.key}"><div class="plan-category-heading"><span>0${index+1} / CATEGORY</span><h3>${g.label}</h3></div><div class="plan-grid">${cards}</div></section>`;
+  }).join("");
+  const tabs=activeGroups.map((g,i)=>`<a class="plan-tab${i===0?" active":""}" href="#plan-${g.key}">${g.label}<span>↘</span></a>`).join("");
+  $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories">${tabs}</nav><div class="plan-groups">${markup}</div>`;
+  const tabLinks=$("#services-list .plan-tab");
+  const sections=activeGroups.map(g=>$("#plan-"+g.key));
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          tabLinks.forEach(link=>link.classList.toggle("active",link.hash==="#"+entry.target.id));
+        }
+      });
+    },{rootMargin:"-25% 0px -60% 0px"});
+    sections.forEach(section=>observer.observe(section));
+  }
+  window.NeoReveal?.($("#services-list"));
+}async function publicLoad() {
   if (!db) {
     console.error("Supabase client not initialized");
     return;
