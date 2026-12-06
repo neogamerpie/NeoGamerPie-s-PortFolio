@@ -905,3 +905,11 @@ footer {
   .plan-category.reveal-on-scroll,
   .plan-card.reveal-on-scroll { transition:none!important; }
 }
+
+/* Keep service cards hidden until their own scroll-reveal trigger fires */
+.plan-card.reveal-on-scroll:not(.is-visible) {
+  animation:none!important;
+  opacity:0;
+  transform:translate3d(0,34px,0) scale(.965);
+  filter:blur(7px);
+}
