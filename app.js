@@ -1,5 +1,5 @@
 (()=> {
-  const selector = ".section .heading, .card, .services article, .plan-card, .plan-category-heading, .about > *, .contact .section > .kicker, .contact h2, .contact .sub, .contact form, .social";
+  const selector = ".section .heading, .card, .services article, .plan-category, .plan-category-heading, .plan-card, .about > *, .contact .section > .kicker, .contact h2, .contact .sub, .contact form, .social";
   const observer = "IntersectionObserver" in window
     ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -165,8 +165,8 @@
   const activeGroups=groups.filter(g=>g.key==="more"?other.length:buckets.get(g.key).length);
   const markup=activeGroups.map((g,index)=>{
     const items=g.key==="more"?other:buckets.get(g.key);
-    const cards=items.map((s,i)=>`<article class="plan-card"><div class="plan-card-top"><span class="plan-index">${String(i+1).padStart(2,"0")}</span><span class="plan-price">${esc(s.price_label||"CUSTOM QUOTE")}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><a class="plan-contact" href="https://wa.me/919166041623?text=Hi%21%20I%E2%80%99m%20interested%20in%20your%20${encodeURIComponent(s.title)}%20editing%20plan.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer">Discuss this plan <span>↗</span></a></article>`).join("");
-    return `<section class="plan-category" id="plan-${g.key}"><div class="plan-category-heading"><span>0${index+1} / CATEGORY</span><h3>${g.label}</h3></div><div class="plan-grid">${cards}</div></section>`;
+    const cards=items.map((s,i)=>`<article class="plan-card" style="--card-delay:${Math.min(i,8)*90}ms"><div class="plan-card-top"><span class="plan-index">${String(i+1).padStart(2,"0")}</span><span class="plan-price">${esc(s.price_label||"CUSTOM QUOTE")}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><a class="plan-contact" href="https://wa.me/919166041623?text=Hi%21%20I%E2%80%99m%20interested%20in%20your%20${encodeURIComponent(s.title)}%20editing%20plan.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer">Discuss this plan <span>↗</span></a></article>`).join("");
+    return `<section class="plan-category" id="plan-${g.key}" style="--category-delay:${index*110}ms"><div class="plan-category-heading"><span>0${index+1} / CATEGORY</span><h3>${g.label}</h3></div><div class="plan-grid">${cards}</div></section>`;
   }).join("");
   const tabs=activeGroups.map((g,i)=>`<a class="plan-tab${i===0?" active":""}" href="#plan-${g.key}">${g.label}<span>↘</span></a>`).join("");
   $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories"><span class="plan-tab-indicator" aria-hidden="true"></span>${tabs}</nav><div class="plan-groups">${markup}</div>`;
