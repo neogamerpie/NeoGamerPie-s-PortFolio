@@ -1183,3 +1183,60 @@ body::before {
     linear-gradient(180deg,rgba(8,7,17,.76),rgba(8,7,17,.86)),
     url("/assets/park-background.jpg") center center / cover no-repeat!important;
 }
+
+
+/* FULL-PAGE IMAGE BACKDROP — keep the same scene behind every section */
+body::before {
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  background:
+    linear-gradient(180deg,rgba(7,6,14,.72) 0%,rgba(8,7,17,.80) 48%,rgba(7,6,14,.86) 100%),
+    url("/assets/park-background.jpg") center center / cover no-repeat!important;
+  pointer-events:none!important;
+}
+#site { position:relative; z-index:1; background:transparent!important; }
+.scroll-progress,.cursor-aura { z-index:20; }
+
+/* Remove section-sized opaque slabs so the background continues naturally */
+.hero,.ticker,.band,.about,.contact,footer {
+  background-color:transparent!important;
+}
+.hero {
+  background-image:radial-gradient(ellipse at 72% 48%,rgba(124,65,173,.12),transparent 52%)!important;
+}
+.ticker {
+  background:linear-gradient(90deg,rgba(12,9,20,.48),rgba(35,21,49,.42),rgba(12,9,20,.48))!important;
+}
+.band {
+  background:linear-gradient(160deg,rgba(25,17,36,.38),rgba(13,10,20,.48))!important;
+}
+.about { background:radial-gradient(ellipse at 0% 50%,rgba(105,57,148,.12),transparent 58%)!important; }
+.contact {
+  background:radial-gradient(ellipse at 70% 10%,rgba(41,20,62,.48),rgba(16,11,23,.40) 68%)!important;
+}
+footer { background:rgba(7,6,12,.24)!important; }
+
+/* Portrait/photo placeholder is a true circle */
+.portrait {
+  width: min(310px, 76vw)!important;
+  height: auto!important;
+  aspect-ratio: 1 / 1!important;
+  border-radius: 50%!important;
+  overflow:hidden!important;
+}
+.portrait img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%!important;
+}
+@media(max-width:600px) {
+  .portrait {
+    width:min(270px,76vw)!important;
+    height:auto!important;
+    aspect-ratio:1/1!important;
+  }
+}
