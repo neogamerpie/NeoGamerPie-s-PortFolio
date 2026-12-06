@@ -2077,3 +2077,60 @@ body::before{
     padding:10px 8px;
   }
 }
+
+
+/* Project CTA group sits OUTSIDE each project card outline, centered beneath it. */
+#site #projects .project-showcase {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+#site #projects .project-showcase > .card {
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+#site #projects .project-showcase > .project-actions {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  width:calc(100% - 28px);
+  margin:0 auto;
+  padding:10px 12px;
+  border:1px solid rgba(125,211,252,.24);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(210,235,250,.10),rgba(8,23,39,.48));
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 9px 24px rgba(0,0,0,.18);
+  backdrop-filter:blur(12px) saturate(125%);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+}
+#site #projects .project-showcase > .project-actions .btn {
+  flex:0 1 auto;
+  width:auto;
+  min-width:132px;
+  min-height:40px;
+  padding:10px 15px;
+  border-radius:999px !important;
+  font-size:10px;
+  line-height:1.2;
+  text-align:center;
+  white-space:nowrap;
+}
+@media(max-width:430px) {
+  #site #projects .project-showcase { gap:10px; }
+  #site #projects .project-showcase > .project-actions {
+    width:calc(100% - 16px);
+    gap:8px;
+    padding:9px 8px;
+  }
+  #site #projects .project-showcase > .project-actions .btn {
+    min-width:0;
+    flex:1 1 120px;
+    white-space:normal;
+    padding:10px 8px;
+  }
+}
