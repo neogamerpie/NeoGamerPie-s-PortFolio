@@ -1543,3 +1543,7 @@ input:focus,textarea:focus{border-color:var(--theme-accent)}
 
 /* Keep the enquiry form crisp even when other glass surfaces use stronger blur. */
 #contact form{backdrop-filter:blur(min(var(--glass-blur),6px));-webkit-backdrop-filter:blur(min(var(--glass-blur),6px))}
+
+/* Reuse the admin profile photo in the About portrait circle too. */
+#about .monogram:has(img){overflow:hidden;padding:0;color:transparent;text-shadow:none}
+#about .monogram img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
