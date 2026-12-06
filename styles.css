@@ -1403,3 +1403,9 @@ html { scroll-behavior:smooth!important; }
 #site .cards .neo-inview:nth-child(3),#site .services .neo-inview:nth-child(3) { transition-delay:.22s; }
 @media(max-width:700px) { #site .about { gap:24px; } #site .about > div:last-child { padding:22px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto!important; } #site .neo-inview { opacity:1!important;transform:none!important;filter:none!important;transition:none!important; } }
+
+
+/* Lenis owns wheel interpolation on the public portfolio; avoid competing native smooth behavior. */
+html.lenis, html.lenis body { height:auto; }
+html.lenis { scroll-behavior:auto!important; }
+html.lenis body { overscroll-behavior-y:none; }
