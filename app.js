@@ -73,7 +73,7 @@
 
   document.addEventListener("pointerdown", event => {
     if (event.button !== 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const colors = ["#67e8f9", "#bae6fd", "#ffffff", "#22d3ee"];
+    const colors = ["#e9d5ff", "#c084fc", "#a855f7", "#f0abfc"];
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < 10; i++) {
       const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.22;
@@ -219,7 +219,7 @@
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         if(entry.isIntersecting){
-          const active=Array.from(tabLinks).find(link=>link.hash==="#"+entry.target.id);
+          const active=tabLinks.find(link=>link.hash==="#"+entry.target.id);
           if(active) setActiveTab(active);
         }
       });
