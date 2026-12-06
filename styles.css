@@ -812,3 +812,96 @@ footer {
 .reveal-on-scroll { opacity:0; transform:translate3d(0,38px,0); transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1); }
 .reveal-on-scroll.is-visible { opacity:1; transform:translate3d(0,0,0); }
 @media (prefers-reduced-motion:reduce) { .reveal-on-scroll { opacity:1; transform:none; transition:none; } }
+
+
+/* NEO MOTION SUITE — per-category scroll choreography */
+#services-list .plan-tabs {
+  animation: neo-tabs-arrive .8s cubic-bezier(.16,1,.3,1) both;
+}
+#services-list .plan-tab {
+  animation: neo-tab-arrive .65s cubic-bezier(.16,1,.3,1) both;
+}
+#services-list .plan-tab:nth-of-type(2) { animation-delay: .06s; }
+#services-list .plan-tab:nth-of-type(3) { animation-delay: .12s; }
+#services-list .plan-tab:nth-of-type(4) { animation-delay: .18s; }
+#services-list .plan-tab:nth-of-type(5) { animation-delay: .24s; }
+#services-list .plan-tab:nth-of-type(6) { animation-delay: .30s; }
+
+@keyframes neo-tabs-arrive {
+  from { opacity:0; transform:translate3d(0,18px,0) scale(.98); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@keyframes neo-tab-arrive {
+  from { opacity:0; transform:translate3d(0,12px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes neo-category-heading {
+  from { opacity:0; transform:translate3d(-22px,12px,0); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes neo-plan-card {
+  0% { opacity:0; transform:translate3d(0,34px,0) scale(.965); filter:blur(7px); }
+  70% { opacity:1; }
+  100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+.plan-category.reveal-on-scroll {
+  transition-delay:var(--category-delay,0ms);
+}
+.plan-category-heading.reveal-on-scroll.is-visible {
+  animation:neo-category-heading .75s cubic-bezier(.16,1,.3,1) both;
+}
+.plan-card.reveal-on-scroll {
+  transition-delay:var(--card-delay,0ms);
+}
+.plan-card.reveal-on-scroll.is-visible {
+  animation:neo-plan-card .82s cubic-bezier(.16,1,.3,1) both;
+}
+.plan-card .plan-index {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:32px;
+  min-height:27px;
+  border:1px solid rgba(183,138,215,.2);
+  border-radius:9px;
+  background:rgba(168,85,247,.07);
+  transition:transform .35s ease,background .35s ease,box-shadow .35s ease;
+}
+.plan-card:hover .plan-index {
+  transform:rotate(-7deg) scale(1.08);
+  background:rgba(168,85,247,.18);
+  box-shadow:0 0 18px rgba(168,85,247,.18);
+}
+.plan-card .plan-price {
+  transition:transform .35s ease,background .35s ease,border-color .35s ease;
+}
+.plan-card:hover .plan-price {
+  transform:translateY(-2px);
+  background:rgba(168,85,247,.17);
+  border-color:rgba(216,180,254,.42);
+}
+.plan-card h3 { transition:letter-spacing .35s ease,color .35s ease; }
+.plan-card:hover h3 { letter-spacing:-.015em; color:#f1ddff; }
+.plan-card .plan-contact span { display:inline-block; }
+.plan-card .plan-contact:hover span { animation:neo-arrow-hop .55s ease; }
+@keyframes neo-arrow-hop {
+  0%,100% { transform:translate(0,0); }
+  45% { transform:translate(4px,-4px); }
+}
+.plan-category-heading > span {
+  transition:letter-spacing .35s ease,color .35s ease;
+}
+.plan-category:hover .plan-category-heading > span {
+  letter-spacing:.24em;
+  color:#dfb8ff;
+}
+@media (prefers-reduced-motion:reduce) {
+  #services-list .plan-tabs,
+  #services-list .plan-tab,
+  .plan-category-heading.reveal-on-scroll.is-visible,
+  .plan-card.reveal-on-scroll.is-visible {
+    animation:none!important;
+  }
+  .plan-category.reveal-on-scroll,
+  .plan-card.reveal-on-scroll { transition:none!important; }
+}
