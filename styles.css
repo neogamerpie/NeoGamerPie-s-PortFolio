@@ -1854,3 +1854,11 @@ body::before{
 @media(prefers-reduced-motion:reduce){
  #site .process-step,#site .price-card{transition:none}
 }
+
+
+/* Remove the decorative ring from project thumbnails only */
+#work .art::after,
+#work .card:hover .art::after {
+  content: none !important;
+  display: none !important;
+}
