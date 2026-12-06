@@ -2155,3 +2155,11 @@ body::before{
 @media (prefers-reduced-motion:reduce) {
   .neo-particle-layer { display:none!important; }
 }
+
+
+/* Keep cursor particles visible over cards and text while never blocking clicks. */
+.neo-particle-layer {
+  z-index:30!important;
+  opacity:.52!important;
+  mix-blend-mode:screen;
+}
