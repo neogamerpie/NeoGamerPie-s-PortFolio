@@ -143,12 +143,9 @@
       <article class="card">
         <a href="${esc(p.project_url || "#")}"
            ${p.project_url ? 'target="_blank" rel="noreferrer"' : ""}>
-          <div class="art" style="${
-            p.thumbnail_url
-              ? `background:linear-gradient(#100b1880,#100b1880),url('${esc(p.thumbnail_url)}') center/cover`
-              : ""
-          }">
-            ${esc(p.title).toUpperCase()}
+          <div class="art">
+            ${p.thumbnail_url ? `<img class="project-thumbnail" src="${esc(p.thumbnail_url)}" alt="${esc(p.title)} thumbnail" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
+            <span class="art-title">${esc(p.title).toUpperCase()}</span>
           </div>
         </a>
         <h3>${esc(p.title)}</h3>
