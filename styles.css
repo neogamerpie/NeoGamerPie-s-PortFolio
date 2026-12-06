@@ -1766,3 +1766,35 @@ body{background:#0B1220!important;color:#F8FAFC!important}
 #admin .btn:not(.ghost){background:linear-gradient(110deg,#0891B2,#22D3EE)!important;color:#07111F!important}
 #admin .security{background:#17283A!important;color:#BAE6FD!important;border:1px solid rgba(125,211,252,.18)}
 #admin .danger{background:#3A2028!important;border-color:#75404D!important;color:#FFE4E6!important}
+
+
+/* BACKGROUND FIX — restore the original park image; keep Electric Midnight as a light color grade */
+html{background:#0B1220!important}
+body{background:#0B1220!important;position:relative;isolation:isolate}
+body::before{
+  content:"";
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(180deg,rgba(7,17,31,.42) 0%,rgba(7,17,31,.50) 52%,rgba(7,17,31,.62) 100%),
+    url("/assets/park-background.jpg") center center / cover no-repeat!important;
+}
+#site{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+}
+#site::before{content:none!important;background:none!important}
+#site::after{
+  background:radial-gradient(ellipse at 50% 35%,rgba(34,211,238,.035),transparent 68%)!important;
+  opacity:.20!important;
+  filter:blur(100px)!important;
+}
+#site .hero{background:linear-gradient(115deg,rgba(11,18,32,.08),transparent 58%)!important}
+#site .ticker{background:rgba(11,18,32,.30)!important;border-color:rgba(125,211,252,.14)!important}
+#site .band{background:linear-gradient(160deg,rgba(11,18,32,.24),rgba(11,18,32,.38))!important}
+#site .about{background:rgba(11,18,32,.10)!important}
+#site .contact{background:linear-gradient(160deg,rgba(11,18,32,.34),rgba(11,18,32,.48))!important;border-color:rgba(125,211,252,.14)!important}
+#site footer{background:rgba(7,17,31,.22)!important}
