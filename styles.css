@@ -1370,3 +1370,36 @@ footer { background:rgba(7,6,12,.24)!important; }
   #site > header.nav > .site-nav { order: 3; flex: 1 0 100%; justify-content: space-between; overflow-x: auto; }
   #site > header.nav > .navbtn { margin-left: 0; }
 }
+
+
+/* NEO LIQUID GLASS + RELIABLE SCROLL MOTION */
+:root { scroll-behavior:smooth; scroll-padding-top:112px; }
+html { scroll-behavior:smooth!important; }
+#site [id] { scroll-margin-top:112px; }
+#site > header.nav,
+#site .ticker,
+#site .card,
+#site .services article,
+#site .about > div,
+#site .contact form,
+#site .social a {
+  background-color:rgba(18,13,29,.46);
+  border:1px solid rgba(220,190,255,.17);
+  box-shadow:0 12px 38px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(18px) saturate(155%);
+  -webkit-backdrop-filter:blur(18px) saturate(155%);
+}
+#site .card,#site .services article { border-radius:18px; overflow:hidden; transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s; }
+#site .card:hover,#site .services article:hover { transform:translateY(-8px); border-color:rgba(216,180,254,.48); box-shadow:0 22px 55px rgba(0,0,0,.3),0 0 28px rgba(168,85,247,.12),inset 0 1px 0 rgba(255,255,255,.1); }
+#site .about > div:last-child { padding:clamp(24px,4vw,42px); border-radius:24px; background:linear-gradient(135deg,rgba(30,20,44,.7),rgba(12,10,19,.48)); }
+#site .monogram { display:grid; place-items:center; width:clamp(130px,18vw,190px); aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,rgba(168,85,247,.22),rgba(255,255,255,.035)); border:1px solid rgba(220,190,255,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 55px rgba(0,0,0,.24); }
+#site .contact form { padding:clamp(18px,3vw,30px); border-radius:22px; background:rgba(15,11,23,.56); }
+#site .social a { padding:10px 14px; border-radius:999px; transition:transform .3s,border-color .3s; }
+#site .social a:hover { transform:translateY(-3px); border-color:rgba(216,180,254,.5); }
+/* Dedicated reveal class avoids conflicts with older animation rules. */
+#site .neo-inview { opacity:0; transform:translate3d(0,34px,0) scale(.985); filter:blur(5px); transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1); }
+#site .neo-inview.neo-shown { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+#site .cards .neo-inview:nth-child(2),#site .services .neo-inview:nth-child(2) { transition-delay:.12s; }
+#site .cards .neo-inview:nth-child(3),#site .services .neo-inview:nth-child(3) { transition-delay:.22s; }
+@media(max-width:700px) { #site .about { gap:24px; } #site .about > div:last-child { padding:22px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto!important; } #site .neo-inview { opacity:1!important;transform:none!important;filter:none!important;transition:none!important; } }
