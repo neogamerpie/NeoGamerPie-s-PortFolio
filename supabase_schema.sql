@@ -25,3 +25,18 @@ create policy "Admin updates media" on storage.objects for update to authenticat
 create policy "Admin deletes media" on storage.objects for delete to authenticated using(bucket_id='portfolio-media' and public.is_portfolio_admin());
 -- After creating the admin user in Supabase Auth, grant admin access:
 -- insert into public.admin_users(user_id) values('YOUR-AUTH-USER-UUID');
+
+
+-- NeoGamerPie portfolio: add editable copy for Work, Services and Contact sections.
+-- Run once in Supabase SQL Editor.
+alter table public.site_settings
+  add column if not exists work_label text default 'SELECTED PROJECTS',
+  add column if not exists work_heading text default 'Work that speaks.',
+  add column if not exists work_description text default 'Real edits. Real stories. Your next project could be here.',
+  add column if not exists services_label text default 'WHAT I DO',
+  add column if not exists services_heading text default 'Your content deserves better editing.',
+  add column if not exists services_description text default 'Editing built around the message, audience and platform — not effects for the sake of effects.',
+  add column if not exists contact_label text default 'HAVE A PROJECT IN MIND?',
+  add column if not exists contact_heading text default 'Let’s make something matter.',
+  add column if not exists contact_description text default 'Tell me what you’re creating. I’ll get back to you about the next steps.',
+  add column if not exists whatsapp_number text default '919166041623';
