@@ -193,11 +193,9 @@
   const setActiveTab=link=>{
     tabLinks.forEach(tab=>tab.classList.toggle("active",tab===link));
     if(indicator&&link){
-      const tabsRect=link.parentElement.getBoundingClientRect();
-      const linkRect=link.getBoundingClientRect();
-      indicator.style.width=linkRect.width+"px";
-      indicator.style.height=linkRect.height+"px";
-      indicator.style.transform="translate("+(linkRect.left-tabsRect.left)+"px,"+(linkRect.top-tabsRect.top)+"px)";
+      indicator.style.width=link.offsetWidth+"px";
+      indicator.style.height=link.offsetHeight+"px";
+      indicator.style.transform="translate("+link.offsetLeft+"px,"+link.offsetTop+"px)";
     }
   };
   tabLinks.forEach(link=>{
