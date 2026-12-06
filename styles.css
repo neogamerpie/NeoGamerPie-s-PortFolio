@@ -1540,3 +1540,6 @@ input:focus,textarea:focus{border-color:var(--theme-accent)}
 .adminform input[type="color"]{height:46px;padding:5px;cursor:pointer}
 .adminform input[type="range"]{accent-color:var(--purple);padding:0}
 .adminform output{color:#d8b4fe;font-weight:700;margin-left:6px}
+
+/* Keep the enquiry form crisp even when other glass surfaces use stronger blur. */
+#contact form{backdrop-filter:blur(min(var(--glass-blur),6px));-webkit-backdrop-filter:blur(min(var(--glass-blur),6px))}
