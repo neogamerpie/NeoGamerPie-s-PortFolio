@@ -35,15 +35,24 @@
   updateProgress();
 
   document.addEventListener("pointerdown", event => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const target = event.target.closest?.("a, button, .plan-card, .card, .services article");
-    if (!target) return;
-    const ripple = document.createElement("span");
-    ripple.className = "click-ripple";
-    ripple.style.left = event.clientX + "px";
-    ripple.style.top = event.clientY + "px";
-    document.body.appendChild(ripple);
-    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    if (event.button !== 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#e9d5ff", "#c084fc", "#a855f7", "#f0abfc"];
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 10; i++) {
+      const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.22;
+      const distance = 18 + Math.random() * 24;
+      const particle = document.createElement("span");
+      particle.className = "click-particle";
+      particle.style.setProperty("--click-x", event.clientX + "px");
+      particle.style.setProperty("--click-y", event.clientY + "px");
+      particle.style.setProperty("--particle-x", (Math.cos(angle) * distance) + "px");
+      particle.style.setProperty("--particle-y", (Math.sin(angle) * distance) + "px");
+      particle.style.setProperty("--particle-size", (3 + Math.random() * 3) + "px");
+      particle.style.setProperty("--particle-color", colors[i % colors.length]);
+      particle.addEventListener("animationend", () => particle.remove(), { once: true });
+      fragment.appendChild(particle);
+    }
+    document.body.appendChild(fragment);
   }, { passive: true });
 
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -133,6 +142,17 @@
   $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories">${tabs}</nav><div class="plan-groups">${markup}</div>`;
   const tabLinks=$("#services-list .plan-tab");
   const sections=activeGroups.map(g=>$("#plan-"+g.key));
+  tabLinks.forEach(link=>{
+    link.addEventListener("click",event=>{
+      const target=document.querySelector(link.getAttribute("href"));
+      if(!target) return;
+      event.preventDefault();
+      tabLinks.forEach(tab=>tab.classList.toggle("active",tab===link));
+      const top=target.getBoundingClientRect().top+window.scrollY-108;
+      window.history.replaceState(null,"",link.getAttribute("href"));
+      window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+  });
   if("IntersectionObserver" in window){
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
