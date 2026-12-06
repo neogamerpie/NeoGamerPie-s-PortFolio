@@ -1798,3 +1798,59 @@ body::before{
 #site .about{background:rgba(11,18,32,.10)!important}
 #site .contact{background:linear-gradient(160deg,rgba(11,18,32,.34),rgba(11,18,32,.48))!important;border-color:rgba(125,211,252,.14)!important}
 #site footer{background:rgba(7,17,31,.22)!important}
+
+
+/* GAMING PORTFOLIO SECTIONS — Electric Midnight */
+#site .process-section{position:relative}
+#site .process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#site .process-step,#site .price-card,#site .faq-list details{
+  background:rgba(14,27,45,.58);border:1px solid rgba(125,211,252,.15);
+  border-radius:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.045)
+}
+#site .process-step{padding:24px 20px;min-height:205px;transition:transform .35s,border-color .35s}
+#site .process-step:hover,#site .price-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.42)}
+#site .process-step>span{font:700 12px "Space Grotesk";color:#22D3EE;letter-spacing:.12em}
+#site .process-step h3,#site .price-card h3{font:600 20px "Space Grotesk";margin:24px 0 10px;color:#F8FAFC}
+#site .process-step p,#site .price-card>p:not(.price-value){font-size:12px;line-height:1.8;color:#A7B4C7;margin:0}
+#site .pricing-section{background:rgba(8,19,33,.25);border-block:1px solid rgba(125,211,252,.10)}
+#site .pricing-section .section,#site .faq-section .section{padding-top:88px;padding-bottom:88px}
+#site .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#site .price-card{padding:26px 23px;display:flex;flex-direction:column;min-height:390px;transition:transform .35s,border-color .35s}
+#site .price-card.featured-price{border-color:rgba(34,211,238,.38);background:linear-gradient(155deg,rgba(17,48,67,.70),rgba(14,27,45,.62))}
+#site .price-tag{font-size:9px;letter-spacing:.17em;color:#67E8F9;font-weight:800}
+#site .price-value{font:700 34px "Space Grotesk";margin:18px 0 12px;color:#F8FAFC}
+#site .price-value small{font:500 11px "DM Sans";color:#A7B4C7}
+#site .price-card ul{padding-left:18px;margin:20px 0 24px;color:#C3D0DF;font-size:11px;line-height:2}
+#site .price-link{margin-top:auto;display:inline-flex;align-self:flex-start;color:#67E8F9;font-size:11px;font-weight:800;padding:10px 0}
+#site .pricing-note{font-size:11px;line-height:1.7;color:#91A4B9;margin:18px 0 0}
+#site .faq-list{max-width:850px;display:grid;gap:10px;margin-top:30px}
+#site .faq-list details{padding:0 20px;transition:border-color .25s}
+#site .faq-list details[open]{border-color:rgba(34,211,238,.38)}
+#site .faq-list summary{cursor:pointer;list-style:none;padding:19px 28px 19px 0;color:#F8FAFC;font:600 14px "Space Grotesk";position:relative}
+#site .faq-list summary::-webkit-details-marker{display:none}
+#site .faq-list summary:after{content:"+";position:absolute;right:0;top:15px;color:#67E8F9;font-size:20px}
+#site .faq-list details[open] summary:after{content:"−"}
+#site .faq-list details p{font-size:12px;line-height:1.8;color:#A7B4C7;margin:0;padding:0 0 18px;max-width:720px}
+#site .contact select{width:100%;background:rgba(8,19,33,.78);border:1px solid rgba(125,211,252,.18);color:#F8FAFC;padding:13px;font:13px "DM Sans";border-radius:8px;outline:none}
+#site .contact select:focus{border-color:#22D3EE;box-shadow:0 0 0 3px rgba(34,211,238,.10)}
+#site .site-nav{gap:clamp(7px,1vw,17px)}
+#site .site-nav-link{font-size:11px}
+@media(max-width:900px){
+ #site .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #site .pricing-grid{grid-template-columns:1fr 1fr}
+ #site .price-card:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+ #site .site-nav{gap:15px!important}
+ #site .site-nav-link{font-size:10px;flex:0 0 auto}
+ #site .process-grid,#site .pricing-grid{grid-template-columns:1fr}
+ #site .price-card:last-child{grid-column:auto}
+ #site .process-step{min-height:0}
+ #site .price-card{min-height:0}
+ #site .pricing-section .section,#site .faq-section .section{padding-top:65px;padding-bottom:65px}
+ #site .contact .row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #site .process-step,#site .price-card{transition:none}
+}
