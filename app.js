@@ -139,25 +139,41 @@
     return `<section class="plan-category" id="plan-${g.key}"><div class="plan-category-heading"><span>0${index+1} / CATEGORY</span><h3>${g.label}</h3></div><div class="plan-grid">${cards}</div></section>`;
   }).join("");
   const tabs=activeGroups.map((g,i)=>`<a class="plan-tab${i===0?" active":""}" href="#plan-${g.key}">${g.label}<span>↘</span></a>`).join("");
-  $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories">${tabs}</nav><div class="plan-groups">${markup}</div>`;
+  $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories"><span class="plan-tab-indicator" aria-hidden="true"></span>${tabs}</nav><div class="plan-groups">${markup}</div>`;
   const tabLinks=$("#services-list .plan-tab");
   const sections=activeGroups.map(g=>$("#plan-"+g.key));
+  const indicator=$("#services-list .plan-tab-indicator");
+  const setActiveTab=link=>{
+    tabLinks.forEach(tab=>tab.classList.toggle("active",tab===link));
+    if(indicator&&link){
+      const tabsRect=link.parentElement.getBoundingClientRect();
+      const linkRect=link.getBoundingClientRect();
+      indicator.style.width=linkRect.width+"px";
+      indicator.style.height=linkRect.height+"px";
+      indicator.style.transform="translate("+(linkRect.left-tabsRect.left)+"px,"+(linkRect.top-tabsRect.top)+"px)";
+    }
+  };
   tabLinks.forEach(link=>{
     link.addEventListener("click",event=>{
       const target=document.querySelector(link.getAttribute("href"));
       if(!target) return;
       event.preventDefault();
-      tabLinks.forEach(tab=>tab.classList.toggle("active",tab===link));
+      setActiveTab(link);
       const top=target.getBoundingClientRect().top+window.scrollY-108;
       window.history.replaceState(null,"",link.getAttribute("href"));
       window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     });
   });
+  if(tabLinks.length){
+    setActiveTab(tabLinks[0]);
+    window.addEventListener("resize",()=>setActiveTab($("#services-list .plan-tab.active")||tabLinks[0]),{passive:true});
+  }
   if("IntersectionObserver" in window){
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         if(entry.isIntersecting){
-          tabLinks.forEach(link=>link.classList.toggle("active",link.hash==="#"+entry.target.id));
+          const active=tabLinks.find(link=>link.hash==="#"+entry.target.id);
+          if(active) setActiveTab(active);
         }
       });
     },{rootMargin:"-25% 0px -60% 0px"});
