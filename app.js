@@ -33,6 +33,29 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   window.addEventListener("resize", updateProgress);
   updateProgress();
+
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const root = document.documentElement;
+  const aura = document.getElementById("cursor-aura");
+  if (finePointer && aura && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let frame = 0;
+    window.addEventListener("pointermove", event => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        root.style.setProperty("--pointer-x", event.clientX + "px");
+        root.style.setProperty("--pointer-y", event.clientY + "px");
+        frame = 0;
+      });
+    }, { passive: true });
+
+    document.addEventListener("pointermove", event => {
+      const card = event.target.closest?.(".card, .services article");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--card-x", (event.clientX - rect.left) + "px");
+      card.style.setProperty("--card-y", (event.clientY - rect.top) + "px");
+    }, { passive: true });
+  }
 })();
 
 (()=>{const cfg=window.NEO_CONFIG||{},ready=cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.startsWith("YOUR_")&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.startsWith("YOUR_"),db=ready?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),status=(s,m)=>{if($(s))$(s).textContent=m},admin=location.pathname.replace(/\/+$/, "").endsWith("/admin") || location.hash==="#admin";$("#site").classList.toggle("hidden",admin);$("#admin").classList.toggle("hidden",!admin);$("#year").textContent=new Date().getFullYear();let settings={brand_name:"NeoGamerPie",display_name:"NEO",title:"Video Editor & Content Creator",availability:"AVAILABLE FOR PROJECTS",hero_headline:"YOUR VISION. MY EDIT.",hero_description:"I turn raw footage into engaging stories with thoughtful pacing, sound design and edits that make every frame count.",about_heading:"I watch the whole story before I make the first cut.",about_copy:"My process starts with observation. I review the footage as a whole, understand its story, then shape the pacing, B-roll, captions, transitions and sound around what the video needs.",photo_url:"",instagram:"NeoGamerPie",youtube:"https://www.youtube.com/@neogamerpie",public_email:"neogamerpie@gmail.com",page_title:"NeoGamerPie — Video Editor",meta_description:"NeoGamerPie — Video Editor & Content Creator."},projects=[],services=[],user=null;function apply(s){settings={...settings,...s};$("#footer-brand").textContent=settings.brand_name.toUpperCase();$(".logo").textContent=settings.brand_name.toUpperCase()+".";$("#title").textContent=settings.title.toUpperCase();$("#headline").innerHTML=esc(settings.hero_headline).replace(/\\.\\s/g,".<br>");$("#description").textContent=settings.hero_description;$("#about-heading").textContent=settings.about_heading;$("#about-copy").textContent=settings.about_copy;$("#instagram").href="https://instagram.com/"+encodeURIComponent(settings.instagram.replace(/^@/,""));$("#youtube").href=settings.youtube||"#";$("#email").href="mailto:"+settings.public_email;document.title=settings.page_title||"NeoGamerPie";if(settings.photo_url)$("#portrait").innerHTML=`<img src="${esc(settings.photo_url)}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`}function formData(f){return Object.fromEntries(new FormData(f).entries())}function fill(f,o){Object.entries(o||{}).forEach(([k,v])=>{if(f.elements[k]){if(f.elements[k].type==="checkbox")f.elements[k].checked=!!v;else f.elements[k].value=v??""}})}function renderProjects(){
