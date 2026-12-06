@@ -40,3 +40,18 @@ alter table public.site_settings
   add column if not exists contact_heading text default 'Let’s make something matter.',
   add column if not exists contact_description text default 'Tell me what you’re creating. I’ll get back to you about the next steps.',
   add column if not exists whatsapp_number text default '919166041623';
+
+
+-- Appearance & customization controls for the portfolio admin panel.
+alter table public.site_settings
+  add column if not exists brand_case text default 'title',
+  add column if not exists nav_case text default 'normal',
+  add column if not exists theme_accent text default '#a855f7',
+  add column if not exists theme_background text default '#090711',
+  add column if not exists theme_surface text default '#171020',
+  add column if not exists theme_text text default '#f8f5ff',
+  add column if not exists glass_opacity integer default 18,
+  add column if not exists glass_blur integer default 12,
+  add column if not exists glass_radius integer default 18,
+  add column if not exists nav_opacity integer default 72,
+  add column if not exists nav_border integer default 18;
