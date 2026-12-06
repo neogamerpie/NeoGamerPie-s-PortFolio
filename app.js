@@ -25,7 +25,7 @@
   window.NeoReveal();
 
   const mainNavLinks = [...document.querySelectorAll(".site-nav-link")];
-  const mainSections = ["home", "work", "services", "contact"]
+  const mainSections = ["home", "work", "services", "process", "pricing", "faq", "contact"]
     .map(id => document.getElementById(id)).filter(Boolean);
   const activateMainLink = id => {
     mainNavLinks.forEach(link => link.classList.toggle(
