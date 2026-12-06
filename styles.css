@@ -1570,3 +1570,28 @@ body{background:#0B1220;color:#F8FAFC}
 #site .hero h1 em,#site h1 em,#site h2 em,#site .logo span,#site .monogram span{color:#22D3EE}
 #site .float,#site .skills span{border-color:rgba(125,211,252,.18)}
 #site .contact form{background:rgba(21,31,48,.48)!important;border-color:rgba(125,211,252,.14)!important}
+
+
+/* Hire me CTA — fully rounded pill button */
+#site > header.nav > .navbtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 22px;
+  border-radius:999px!important;
+  border:1px solid rgba(125,211,252,.42)!important;
+  background:linear-gradient(110deg,#0891B2,#22D3EE)!important;
+  color:#07111F!important;
+  font-weight:800;
+  box-shadow:0 7px 22px rgba(34,211,238,.16),inset 0 1px rgba(255,255,255,.3);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+#site > header.nav > .navbtn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 10px 28px rgba(34,211,238,.25),inset 0 1px rgba(255,255,255,.35)!important;
+}
+@media(max-width:760px){
+  #site > header.nav > .navbtn{min-height:38px;padding:0 16px;border-radius:999px!important}
+}
