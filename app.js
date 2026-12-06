@@ -274,3 +274,22 @@
    if(id) history.replaceState(null,'','#'+id);
  },true);
 })();
+
+
+/* Animated role title: cycles between Content Creator and Video Editor. */
+(()=>{
+ const el=document.getElementById('role-type'); if(!el) return;
+ const roles=['CONTENT CREATOR','VIDEO EDITOR'];
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=roles[0]+' / '+roles[1];return;}
+ let index=0,pos=roles[0].length,deleting=true;
+ const tick=()=>{
+  const word=roles[index];
+  if(deleting){pos--;el.textContent=word.slice(0,Math.max(0,pos));}
+  else{pos++;el.textContent=word.slice(0,pos);}
+  let delay=deleting?48:82;
+  if(!deleting&&pos>=word.length){deleting=true;delay=1450;}
+  else if(deleting&&pos<=0){deleting=false;index=(index+1)%roles.length;delay=260;}
+  window.setTimeout(tick,delay);
+ };
+ window.setTimeout(tick,1100);
+})();
