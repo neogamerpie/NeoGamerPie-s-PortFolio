@@ -1524,3 +1524,19 @@ body::before {
   border-color:rgba(255,255,255,.17)!important;
   box-shadow:0 18px 42px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.10)!important;
 }
+
+
+/* Admin-controlled theme + restrained translucent navbar */
+:root{--theme-accent:#a855f7;--theme-background:#090711;--theme-surface:#171020;--theme-text:#f8f5ff;--glass-opacity:.18;--glass-blur:12px;--glass-radius:18px;--nav-opacity:.72;--nav-border:.18}
+body{background:var(--theme-background);color:var(--theme-text)}
+.logo{letter-spacing:.015em;text-transform:none}
+.nav{background:color-mix(in srgb,var(--theme-surface) calc(var(--nav-opacity)*100%),transparent);border-color:rgba(255,255,255,var(--nav-border));backdrop-filter:blur(var(--glass-blur)) saturate(135%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(135%);border-radius:var(--glass-radius)}
+.nav .site-nav-link{text-transform:var(--nav-text-transform,none)}
+.btn,.hero h1 em,h2 em,h1 em,.logo span,.monogram span{--purple:var(--theme-accent)}
+.btn{background:linear-gradient(110deg,color-mix(in srgb,var(--theme-accent) 78%,#000),color-mix(in srgb,var(--theme-accent) 70%,#fff))}
+.card,.services article,.plan-card,.panel,.contact form,.about,.stats>div{background:color-mix(in srgb,var(--theme-surface) calc(var(--glass-opacity)*100%),transparent);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-radius:var(--glass-radius)}
+input:focus,textarea:focus{border-color:var(--theme-accent)}
+.admin-help{font-size:12px;color:var(--muted);line-height:1.7}
+.adminform input[type="color"]{height:46px;padding:5px;cursor:pointer}
+.adminform input[type="range"]{accent-color:var(--purple);padding:0}
+.adminform output{color:#d8b4fe;font-weight:700;margin-left:6px}
