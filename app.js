@@ -219,7 +219,7 @@
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         if(entry.isIntersecting){
-          const active=tabLinks.find(link=>link.hash==="#"+entry.target.id);
+          const active=Array.from(tabLinks).find(link=>link.hash==="#"+entry.target.id);
           if(active) setActiveTab(active);
         }
       });
