@@ -1076,3 +1076,8 @@ footer {
   .plan-card:hover {transform:none;}
   .plan-card:hover::after {animation:none;}
 }
+
+.plan-category.is-visible .plan-card.is-visible:hover {
+  transform:translateY(-9px) scale(1.012);
+}
+.plan-card.is-visible { opacity:1; }
