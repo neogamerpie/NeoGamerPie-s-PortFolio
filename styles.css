@@ -1478,3 +1478,32 @@ body::before {
 #site .cursor-aura,#site .mouse-glow,#site .ambient-glow,#site .glow-orb {
   opacity:0!important;filter:none!important;box-shadow:none!important;
 }
+
+
+/* NEO PREMIUM GLASS PASS — stronger glass, neutral highlights, no purple fog. */
+#site .role-kicker { display:flex; align-items:center; gap:9px; width:max-content; max-width:100%; padding:10px 15px; margin:0 0 15px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#f2edf7; background:linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,.035)); box-shadow:inset 0 1px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.2); backdrop-filter:blur(18px) saturate(135%); -webkit-backdrop-filter:blur(18px) saturate(135%); font-size:11px; letter-spacing:.13em; }
+#site .role-prefix { color:#aaa2b3; }
+#site #role-type { min-width:14ch; color:#fff; font-weight:900; }
+#site .role-caret { color:#d7c9e4; animation:neoCaret .8s steps(2,end) infinite; }
+#site .admin-role-title { display:none!important; }
+@keyframes neoCaret { 50% { opacity:0; } }
+/* Glass panels across all major content sections. */
+#site .nav,#site .ticker,#site .about>div:last-child,#site .card,#site .services article,#site .contact form,#site .stats>div,#site .float,#site .skills span,#site .actions .btn {
+  background-color:rgba(25,23,31,.48)!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.035),0 14px 38px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(18px) saturate(130%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%)!important;
+}
+#site .ticker { border-radius:18px; margin:0 auto; width:min(100% - 36px,1180px); }
+#site .stats>div { padding:13px 16px; border-radius:14px; }
+#site .skills span { border-radius:999px; }
+#site .card,#site .services article { position:relative; overflow:hidden; border-radius:22px!important; }
+#site .card::before,#site .services article::before,#site .contact form::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(135deg,rgba(255,255,255,.09),transparent 34%,transparent 72%,rgba(255,255,255,.025)); opacity:1!important; }
+#site .card:hover,#site .services article:hover { transform:translateY(-6px); border-color:rgba(255,255,255,.3)!important; box-shadow:inset 0 1px rgba(255,255,255,.2),0 20px 48px rgba(0,0,0,.3)!important; }
+#site .nav { background:rgba(19,18,24,.68)!important; border:1px solid rgba(255,255,255,.18)!important; border-radius:0 0 20px 20px; }
+#site .contact form { position:relative; border-radius:24px; padding:clamp(22px,4vw,38px); }
+#site .about>div:last-child { border-radius:24px; }
+#site .float { border-radius:999px; }
+#site .actions .btn { border-radius:999px; }
+@media(max-width:700px){#site .role-kicker{font-size:9px;padding:9px 12px}#site .ticker{width:calc(100% - 24px);border-radius:14px}}
