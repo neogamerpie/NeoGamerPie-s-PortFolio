@@ -378,3 +378,150 @@ body {
   .about .skills span { animation: none; }
   .reveal-on-scroll.is-visible { animation: none; }
 }
+
+
+/* =========================================
+   NEO — PREMIUM DEPTH BACKGROUND
+========================================= */
+html { background: #08070e; }
+
+body {
+  background:
+    radial-gradient(ellipse 75% 48% at 50% -8%, rgba(112,55,158,.20), transparent 72%),
+    radial-gradient(ellipse 45% 42% at 2% 48%, rgba(82,43,125,.105), transparent 75%),
+    radial-gradient(ellipse 48% 40% at 98% 72%, rgba(92,47,133,.09), transparent 75%),
+    linear-gradient(180deg, #0b0912 0%, #090711 42%, #0b0811 100%);
+  background-attachment: fixed;
+}
+
+#site {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+#site::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .24;
+  background-image:
+    linear-gradient(rgba(211,183,239,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(211,183,239,.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+#site::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  right: -300px;
+  top: 28%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(137,67,193,.10);
+  filter: blur(110px);
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(124,65,173,.105), transparent 48%),
+    linear-gradient(115deg, rgba(255,255,255,.012), transparent 54%);
+}
+
+.ticker {
+  background:
+    linear-gradient(90deg, rgba(22,15,32,.96), rgba(35,21,49,.9), rgba(19,13,29,.96));
+  border-color: rgba(191,149,224,.16);
+  box-shadow: 0 12px 45px rgba(0,0,0,.13);
+}
+
+.section { position: relative; }
+
+#work {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(117,65,159,.075), transparent 58%);
+}
+
+.band {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 85% 12%, rgba(119,61,166,.15), transparent 48%),
+    linear-gradient(135deg, rgba(25,17,36,.96), rgba(13,10,20,.98) 65%);
+  border-block: 1px solid rgba(198,154,233,.17);
+  box-shadow: 0 22px 75px rgba(0,0,0,.12);
+}
+
+.band::before,
+.contact::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216,180,254,.42), transparent);
+}
+
+.services article,
+.card {
+  background: linear-gradient(145deg, rgba(30,22,42,.88), rgba(15,12,22,.96));
+  border-color: rgba(190,155,218,.16);
+  box-shadow: 0 12px 34px rgba(0,0,0,.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.art {
+  border-bottom: 1px solid rgba(216,180,254,.12);
+}
+
+.about {
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(105,57,148,.09), transparent 55%);
+}
+
+.monogram {
+  text-shadow: 0 0 55px rgba(168,85,247,.12);
+}
+
+.contact {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 8%, rgba(120,57,169,.23), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(70,39,105,.14), transparent 48%),
+    linear-gradient(160deg, #100b18, #0b0811 72%);
+  border-top: 1px solid rgba(198,154,233,.18);
+}
+
+.contact::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -250px;
+  bottom: -250px;
+  border: 1px solid rgba(216,180,254,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgba(216,180,254,.018), 0 0 0 75px rgba(216,180,254,.014);
+  pointer-events: none;
+}
+
+footer {
+  border-top: 1px solid rgba(198,154,233,.10);
+  background: rgba(7,6,12,.38);
+}
+
+@media (max-width: 700px) {
+  body { background-attachment: scroll; }
+  #site::before { background-size: 48px 48px; opacity: .16; }
+  #site::after { opacity: .55; }
+  .hero { background: radial-gradient(ellipse at 80% 38%, rgba(124,65,173,.10), transparent 58%); }
+  .band { background: linear-gradient(160deg, rgba(25,17,36,.98), rgba(13,10,20,.99)); }
+}
