@@ -189,8 +189,15 @@
   $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories"><span class="plan-tab-indicator" aria-hidden="true"></span>${tabs}</nav><div class="plan-groups">${markup}</div>`;
   const tabLinks=$("#services-list .plan-tabs").querySelectorAll(".plan-tab");
   const sections=activeGroups.map(g=>$("#plan-"+g.key));
+  const indicator=$("#services-list .plan-tab-indicator");
   const setActiveTab=link=>{
     tabLinks.forEach(tab=>tab.classList.toggle("active",tab===link));
+    if(!indicator||!link) return;
+    // Measure the tab in the nav's own coordinate space; keep the glass
+    // highlight exactly the same size as the selected tab.
+    indicator.style.width=link.offsetWidth+"px";
+    indicator.style.height=link.offsetHeight+"px";
+    indicator.style.transform="translate3d("+link.offsetLeft+"px,"+link.offsetTop+"px,0)";
   };
   tabLinks.forEach(link=>{
     link.addEventListener("click",event=>{
