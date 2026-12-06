@@ -1507,3 +1507,20 @@ body::before {
 #site .float { border-radius:999px; }
 #site .actions .btn { border-radius:999px; }
 @media(max-width:700px){#site .role-kicker{font-size:9px;padding:9px 12px}#site .ticker{width:calc(100% - 24px);border-radius:14px}}
+
+
+/* NEO GLASS BALANCE — clearer contact panel, translucent floating navbar. */
+#site > header.nav {
+  background:rgba(20,18,27,.38)!important;
+  backdrop-filter:blur(13px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(125%)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.10)!important;
+}
+#site .contact form {
+  background:rgba(17,14,22,.42)!important;
+  backdrop-filter:blur(6px) saturate(108%)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(108%)!important;
+  border-color:rgba(255,255,255,.17)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.10)!important;
+}
