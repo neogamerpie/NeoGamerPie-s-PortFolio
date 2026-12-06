@@ -1433,3 +1433,48 @@ body::before {
 #site .nav .site-nav-link.active { box-shadow:inset 0 0 0 1px rgba(216,180,254,.08)!important; }
 #site .nav .navbtn:hover { box-shadow:0 6px 18px rgba(168,85,247,.10)!important; }
 #site .cursor-aura { opacity:.28!important; filter:blur(34px)!important; }
+
+
+/* GLOBAL PURPLE GLOW REDUCTION — neutral, crisp cinematic finish. */
+#site { --purple:#9866bd; }
+#site::before,#site::after,
+#site .hero::before,#site .hero::after,
+#site .contact::before,#site .contact::after,
+#site .about::before,#site .about::after,
+#site .card::before,#site .card::after,
+#site .services article::before,#site .services article::after {
+  opacity:.025!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+#site::after { background:transparent!important; }
+#site .hero::after,#site .contact::before,#site .about::before { background:transparent!important; }
+#site .hero,.hero .visual,.portrait,.orbit,.float,
+#site .about,#site .band,#site .contact,
+#site .card,#site .services article,
+#site .nav,#site .ticker {
+  box-shadow:0 10px 30px rgba(0,0,0,.16)!important;
+}
+#site .portrait { box-shadow:0 14px 34px rgba(0,0,0,.22)!important; }
+#site .orbit { border-color:rgba(190,170,205,.12)!important; }
+#site .a1,#site .a2,#site .a3 {
+  background:linear-gradient(145deg,#29242f,#17151c 72%)!important;
+}
+#site .services article { background:linear-gradient(145deg,rgba(30,27,35,.82),rgba(16,15,20,.88))!important; }
+#site .contact { background:linear-gradient(145deg,#17151c,#100f14 72%)!important; }
+#site .about > div:last-child { background:rgba(20,18,24,.72)!important; }
+#site .nav,#site .card,#site .services article,#site .about > div:last-child,#site .contact form {
+  backdrop-filter:blur(7px) saturate(105%)!important;
+  -webkit-backdrop-filter:blur(7px) saturate(105%)!important;
+}
+#site .card:hover,#site .services article:hover,
+#site .nav .site-nav-link.active,#site .nav .navbtn:hover,
+#site .btn:hover,#site .contact form .btn:hover {
+  box-shadow:0 9px 24px rgba(0,0,0,.22)!important;
+}
+#site .portrait b,#site .hero h1 em,#site h2 em,#site .logo span,#site .monogram span {
+  text-shadow:none!important;
+}
+#site .cursor-aura,#site .mouse-glow,#site .ambient-glow,#site .glow-orb {
+  opacity:0!important;filter:none!important;box-shadow:none!important;
+}
