@@ -1330,3 +1330,43 @@ footer { background:rgba(7,6,12,.24)!important; }
 #admin .dashmain {
   min-width: 0;
 }
+
+
+/* Final navbar layout: prevent long branding text from colliding with links. */
+#site > header.nav {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 2vw, 28px) !important;
+  width: min(100% - 48px, 1180px);
+  min-height: 76px;
+  height: auto;
+  padding: 14px 24px !important;
+}
+#site > header.nav > .logo {
+  flex: 0 1 250px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.35vw, 18px);
+}
+#site > header.nav > .site-nav {
+  display: flex !important;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 22px) !important;
+  white-space: nowrap;
+}
+#site > header.nav > .navbtn {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  #site > header.nav { width: calc(100% - 24px); gap: 8px 12px !important; padding: 10px 12px !important; }
+  #site > header.nav > .logo { flex: 1 1 auto; max-width: calc(100% - 112px); }
+  #site > header.nav > .site-nav { order: 3; flex: 1 0 100%; justify-content: space-between; overflow-x: auto; }
+  #site > header.nav > .navbtn { margin-left: 0; }
+}
