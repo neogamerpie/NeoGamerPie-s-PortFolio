@@ -54,6 +54,13 @@
     });
   }));
 
+  const stickyNav = document.querySelector("#site > header.nav");
+  const updateStickyNav = () => {
+    if (stickyNav) stickyNav.classList.toggle("nav-scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", updateStickyNav, { passive: true });
+  updateStickyNav();
+
   const progress = document.getElementById("scroll-progress");
   const updateProgress = () => {
     if (!progress) return;
