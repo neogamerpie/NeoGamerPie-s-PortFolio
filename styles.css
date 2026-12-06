@@ -1550,11 +1550,23 @@ input:focus,textarea:focus{border-color:var(--theme-accent)}
 
 
 /* NEO signature palette: Midnight Violet */
-:root{--theme-accent:#8B5CF6;--theme-background:#0B0D12;--theme-surface:#171B24;--theme-text:#F3F4F6;--purple:#8B5CF6;--muted:#A1A1AA;--line:#303642;--panel:#141821;--glass-opacity:.14;--glass-blur:8px;--glass-radius:18px;--nav-opacity:.66;--nav-border:.14}
+:root{--theme-accent:#22D3EE;--theme-background:#0B1220;--theme-surface:#151F30;--theme-text:#F8FAFC;--purple:#22D3EE;--muted:#A7B4C7;--line:#263449;--panel:#111B2B;--glass-opacity:.14;--glass-blur:8px;--glass-radius:18px;--nav-opacity:.66;--nav-border:.14}
 body{background:var(--theme-background);color:var(--theme-text)}
 .nav{background:rgba(23,27,36,var(--nav-opacity));border-color:rgba(226,232,240,var(--nav-border));backdrop-filter:blur(8px) saturate(125%);-webkit-backdrop-filter:blur(8px) saturate(125%)}
-#site .kicker,.eyebrow{color:#B9A2F5}
+#site .kicker,.eyebrow{color:#7DD3FC}
 #site .float,#site .skills span{border-color:rgba(196,181,253,.18)}
 #site .btn:not(.ghost){box-shadow:0 8px 26px rgba(139,92,246,.16)}
 #site .btn:not(.ghost):hover{box-shadow:0 12px 32px rgba(139,92,246,.24)}
 #site .contact form{background:rgba(23,27,36,.48)!important;border-color:rgba(226,232,240,.14)!important}
+
+
+/* Electric Midnight — client-focused navy and cyan identity */
+:root{--theme-accent:#22D3EE;--theme-background:#0B1220;--theme-surface:#151F30;--theme-text:#F8FAFC;--purple:#22D3EE;--muted:#A7B4C7;--line:#263449;--panel:#111B2B;--glass-opacity:.14;--glass-blur:8px;--glass-radius:18px;--nav-opacity:.66;--nav-border:.14}
+body{background:#0B1220;color:#F8FAFC}
+#site .nav{background:rgba(21,31,48,.66);border-color:rgba(125,211,252,.14);backdrop-filter:blur(8px) saturate(125%);-webkit-backdrop-filter:blur(8px) saturate(125%)}
+#site .kicker,#site .eyebrow{color:#7DD3FC}
+#site .btn:not(.ghost){background:linear-gradient(110deg,#0891B2,#22D3EE);color:#07111F;box-shadow:0 8px 26px rgba(34,211,238,.14)}
+#site .btn:not(.ghost):hover{box-shadow:0 12px 32px rgba(34,211,238,.22)}
+#site .hero h1 em,#site h1 em,#site h2 em,#site .logo span,#site .monogram span{color:#22D3EE}
+#site .float,#site .skills span{border-color:rgba(125,211,252,.18)}
+#site .contact form{background:rgba(21,31,48,.48)!important;border-color:rgba(125,211,252,.14)!important}
