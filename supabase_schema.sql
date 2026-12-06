@@ -87,3 +87,38 @@ update public.site_settings
 set theme_accent='#22D3EE', theme_background='#0B1220',
     theme_surface='#151F30', theme_text='#F8FAFC'
 where id=1;
+
+
+-- Admin editor for the Process, Pricing and FAQ public sections.
+alter table public.site_settings
+  add column if not exists process_label text default 'HOW WE WORK',
+  add column if not exists process_heading text default 'A clear process. Better videos.',
+  add column if not exists process_description text default 'From raw gameplay to a finished video, every step stays clear.',
+  add column if not exists process_step1_title text default 'Share your footage',
+  add column if not exists process_step1_description text default 'Send gameplay, reference links, video length and the style you want.',
+  add column if not exists process_step2_title text default 'Editing & first draft',
+  add column if not exists process_step2_description text default 'I shape the story with pacing, sound design, captions and effects where they help.',
+  add column if not exists process_step3_title text default 'Review & feedback',
+  add column if not exists process_step3_description text default 'You review the draft and send one clear, consolidated list of changes.',
+  add column if not exists process_step4_title text default 'Final delivery',
+  add column if not exists process_step4_description text default 'The approved video is exported in the agreed format and delivered.',
+  add column if not exists pricing_label text default 'SIMPLE STARTING PRICES',
+  add column if not exists pricing_heading text default 'Clear scope. No surprises.',
+  add column if not exists pricing_description text default 'Final quotes depend on footage length, complexity and delivery requirements.',
+  add column if not exists price_short_description text default 'For one edited gaming Short up to 60 seconds, based on supplied footage and an agreed reference.',
+  add column if not exists price_bundle_description text default 'For creators who need multiple Shorts from regular gameplay or stream footage.',
+  add column if not exists price_youtube_description text default 'Long-form gaming edits quoted after reviewing the footage and target runtime.',
+  add column if not exists pricing_note text default 'The ₹300 starting rate applies to a defined Short project, not unlimited changes or unlimited raw footage. Extra work is quoted separately before it begins.',
+  add column if not exists faq_label text default 'QUICK ANSWERS',
+  add column if not exists faq_heading text default 'Questions? Answered.',
+  add column if not exists faq_description text default 'A few details before we start working together.',
+  add column if not exists faq_q1 text default 'What gaming content do you edit?',
+  add column if not exists faq_a1 text default 'Minecraft videos, gaming Shorts, highlights, montages and YouTube gameplay videos.',
+  add column if not exists faq_q2 text default 'What do I need to send?',
+  add column if not exists faq_a2 text default 'Raw footage, your preferred video length, any reference links and notes about the moments you want included.',
+  add column if not exists faq_q3 text default 'How long does an edit take?',
+  add column if not exists faq_a3 text default 'It depends on footage length and editing complexity. I confirm a realistic delivery date after reviewing the material.',
+  add column if not exists faq_q4 text default 'Are revisions included?',
+  add column if not exists faq_a4 text default 'The Gaming Short starting package includes one revision round. Additional changes or changes to the original brief may cost extra.',
+  add column if not exists faq_q5 text default 'How do I get a quote?',
+  add column if not exists faq_a5 text default 'Use the enquiry form with your project type, footage details and target deadline. I''ll review the scope before confirming a price.';
