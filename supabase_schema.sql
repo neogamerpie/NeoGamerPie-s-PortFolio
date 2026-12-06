@@ -59,10 +59,10 @@ alter table public.site_settings
 
 -- NeoGamerPie recommended Midnight Violet palette defaults.
 alter table public.site_settings
-  alter column theme_accent set default '#8B5CF6',
-  alter column theme_background set default '#0B0D12',
-  alter column theme_surface set default '#171B24',
-  alter column theme_text set default '#F3F4F6',
+  alter column theme_accent set default '#22D3EE',
+  alter column theme_background set default '#0B1220',
+  alter column theme_surface set default '#151F30',
+  alter column theme_text set default '#F8FAFC',
   alter column glass_opacity set default 14,
   alter column glass_blur set default 8,
   alter column glass_radius set default 18,
@@ -70,7 +70,20 @@ alter table public.site_settings
   alter column nav_border set default 14;
 
 update public.site_settings
-set theme_accent='#8B5CF6', theme_background='#0B0D12', theme_surface='#171B24',
-    theme_text='#F3F4F6', glass_opacity=14, glass_blur=8, glass_radius=18,
+set theme_accent='#22D3EE', theme_background='#0B1220', theme_surface='#151F30',
+    theme_text='#F8FAFC', glass_opacity=14, glass_blur=8, glass_radius=18,
     nav_opacity=66, nav_border=14
+where id=1;
+
+
+-- Electric Midnight palette defaults for NeoGamerPie.
+alter table public.site_settings
+  alter column theme_accent set default '#22D3EE',
+  alter column theme_background set default '#0B1220',
+  alter column theme_surface set default '#151F30',
+  alter column theme_text set default '#F8FAFC';
+
+update public.site_settings
+set theme_accent='#22D3EE', theme_background='#0B1220',
+    theme_surface='#151F30', theme_text='#F8FAFC'
 where id=1;
