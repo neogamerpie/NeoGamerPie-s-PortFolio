@@ -3,12 +3,11 @@
   const observer = "IntersectionObserver" in window
     ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+          // Toggle in both directions so elements softly fade away
+          // after leaving the viewport, then reveal again on re-entry.
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
         });
-      }, { threshold: 0.05, rootMargin: "0px 0px -8% 0px" })
+      }, { threshold: 0.04, rootMargin: "-4% 0px -10% 0px" })
     : null;
 
   window.NeoReveal = (root = document) => {
@@ -264,9 +263,10 @@
  if(reduce) return;
  const lenis=new Lenis({
    autoRaf:true,
-   duration:1.25,
+   duration:1.12,
+   lerp:0.085,
    smoothWheel:true,
-   wheelMultiplier:0.82,
+   wheelMultiplier:0.92,
    touchMultiplier:1.15,
    syncTouch:false,
    easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))
