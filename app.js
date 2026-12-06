@@ -140,21 +140,23 @@
     const whatsapp = `https://wa.me/${phone}?text=${message}`;
 
     return `
-      <article class="card">
-        <a href="${esc(p.project_url || "#")}"
-           ${p.project_url ? 'target="_blank" rel="noreferrer"' : ""}>
-          <div class="art">
-            ${p.thumbnail_url ? `<img class="project-thumbnail" src="${esc(p.thumbnail_url)}" alt="${esc(p.title)} thumbnail" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
-            <span class="art-title">${esc(p.title).toUpperCase()}</span>
-          </div>
-        </a>
-        <h3>${esc(p.title)}</h3>
-        <small>${esc(p.category)} · ${esc(p.description)}</small>
+      <div class="project-showcase">
+        <article class="card">
+          <a href="${esc(p.project_url || "#")}"
+             ${p.project_url ? 'target="_blank" rel="noreferrer"' : ""}>
+            <div class="art">
+              ${p.thumbnail_url ? `<img class="project-thumbnail" src="${esc(p.thumbnail_url)}" alt="${esc(p.title)} thumbnail" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
+              <span class="art-title">${esc(p.title).toUpperCase()}</span>
+            </div>
+          </a>
+          <h3>${esc(p.title)}</h3>
+          <small>${esc(p.category)} · ${esc(p.description)}</small>
+        </article>
         <div class="project-actions">
           <a class="btn" href="${esc(p.project_url || "#")}" target="_blank" rel="noreferrer">Watch Project</a>
           <a class="btn" href="${whatsapp}" target="_blank" rel="noopener noreferrer">Hire Me on WhatsApp</a>
         </div>
-      </article>
+      </div>
     `;
   }).join("");
 
