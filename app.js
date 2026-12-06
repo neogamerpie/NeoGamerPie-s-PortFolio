@@ -187,7 +187,7 @@
   }).join("");
   const tabs=activeGroups.map((g,i)=>`<a class="plan-tab${i===0?" active":""}" href="#plan-${g.key}">${g.label}<span>↘</span></a>`).join("");
   $("#services-list").innerHTML=`<nav class="plan-tabs" aria-label="Editing plan categories"><span class="plan-tab-indicator" aria-hidden="true"></span>${tabs}</nav><div class="plan-groups">${markup}</div>`;
-  const tabLinks=$("#services-list .plan-tab");
+  const tabLinks=$("#services-list .plan-tabs").querySelectorAll(".plan-tab");
   const sections=activeGroups.map(g=>$("#plan-"+g.key));
   const indicator=$("#services-list .plan-tab-indicator");
   const setActiveTab=link=>{
