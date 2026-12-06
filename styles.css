@@ -1862,3 +1862,35 @@ body::before{
   content: none !important;
   display: none !important;
 }
+
+/* Reliable project thumbnail images: keep them above the card background */
+#work .art {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background-color: #101a2b !important;
+}
+#work .art img.project-thumbnail {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#work .art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(5,12,22,.18), rgba(5,12,22,.62));
+  pointer-events: none;
+}
+#work .art .art-title {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+  text-shadow: 0 2px 18px rgba(0,0,0,.8);
+}
