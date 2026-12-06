@@ -2196,3 +2196,54 @@ body::before{
   margin:0!important;
   box-sizing:border-box!important;
 }
+
+/* Services tabs: keep the liquid-glass highlight attached to its own tab.
+   The old separately-positioned indicator drifted because tabs animate on hover. */
+#site #services-list .plan-tab-indicator {
+  display: none !important;
+}
+#site #services-list .plan-tabs > .plan-tab {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition:
+    color .28s ease,
+    background .32s ease,
+    border-color .32s ease,
+    box-shadow .32s ease,
+    transform .28s cubic-bezier(.2,.8,.2,1);
+}
+#site #services-list .plan-tabs > .plan-tab.active {
+  color: #F8FAFC !important;
+  border-color: rgba(165,243,252,.42);
+  background:
+    linear-gradient(125deg, rgba(34,211,238,.24), rgba(8,47,73,.36)),
+    rgba(12,30,46,.72);
+  box-shadow:
+    0 5px 22px rgba(34,211,238,.19),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(34,211,238,.08);
+}
+#site #services-list .plan-tabs > .plan-tab:hover {
+  color: #FFFFFF !important;
+  background: rgba(34,211,238,.10);
+  border-color: rgba(165,243,252,.22);
+}
+#site #services-list .plan-tabs > .plan-tab.active:hover {
+  background:
+    linear-gradient(125deg, rgba(34,211,238,.30), rgba(8,47,73,.40)),
+    rgba(12,30,46,.78);
+  border-color: rgba(165,243,252,.52);
+  box-shadow:
+    0 7px 25px rgba(34,211,238,.23),
+    inset 0 1px 0 rgba(255,255,255,.25);
+}
+#site #services-list .plan-tabs > .plan-tab:focus-visible {
+  outline: 2px solid rgba(165,243,252,.8);
+  outline-offset: 3px;
+}
