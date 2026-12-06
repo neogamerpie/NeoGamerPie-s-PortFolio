@@ -24,6 +24,27 @@
 
   window.NeoReveal();
 
+  const mainNavLinks = [...document.querySelectorAll(".site-nav-link")];
+  const mainSections = ["home", "services", "work", "contact"]
+    .map(id => document.getElementById(id)).filter(Boolean);
+  const activateMainLink = id => {
+    mainNavLinks.forEach(link => link.classList.toggle(
+      "active", (link.getAttribute("href") === "#" ? "home" : link.getAttribute("href").slice(1)) === id
+    ));
+  };
+  if (mainNavLinks.length && "IntersectionObserver" in window) {
+    const mainNavObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) activateMainLink(entry.target.id);
+      });
+    }, { rootMargin: "-34% 0px -56% 0px" });
+    mainSections.forEach(section => mainNavObserver.observe(section));
+  }
+  mainNavLinks.forEach(link => link.addEventListener("click", () => {
+    const id = link.getAttribute("href") === "#" ? "home" : link.getAttribute("href").slice(1);
+    activateMainLink(id);
+  }));
+
   const progress = document.getElementById("scroll-progress");
   const updateProgress = () => {
     if (!progress) return;
