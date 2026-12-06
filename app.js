@@ -40,9 +40,18 @@
     }, { rootMargin: "-34% 0px -56% 0px" });
     mainSections.forEach(section => mainNavObserver.observe(section));
   }
-  mainNavLinks.forEach(link => link.addEventListener("click", () => {
+  mainNavLinks.forEach(link => link.addEventListener("click", event => {
     const id = link.getAttribute("href") === "#" ? "home" : link.getAttribute("href").slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
     activateMainLink(id);
+    const top = target.getBoundingClientRect().top + window.scrollY - 88;
+    window.history.replaceState(null, "", id === "home" ? location.pathname : "#" + id);
+    window.scrollTo({
+      top,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
   }));
 
   const progress = document.getElementById("scroll-progress");
