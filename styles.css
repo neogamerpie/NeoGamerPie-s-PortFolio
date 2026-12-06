@@ -1176,3 +1176,10 @@ body::before {
   transform:translateZ(0);
 }
 #site { position:relative; z-index:1; background:transparent!important; }
+
+/* Use the committed image asset (not an inline placeholder) */
+body::before {
+  background:
+    linear-gradient(180deg,rgba(8,7,17,.76),rgba(8,7,17,.86)),
+    url("/assets/park-background.jpg") center center / cover no-repeat!important;
+}
