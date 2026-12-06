@@ -1960,3 +1960,26 @@ body::before{
   #admin .item > div:last-child { width:100%; }
   #admin .item button { flex:1; }
 }
+
+
+/* Let the restored nature background show through the admin area too. */
+#admin {
+  background: transparent !important;
+}
+#admin .login,
+#admin .panel,
+#admin .dashboard aside,
+#admin .adminnav {
+  background-color: rgba(12, 24, 39, .72) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#admin .panel {
+  background-color: rgba(15, 29, 47, .68) !important;
+}
+#admin .item {
+  background-color: rgba(11, 22, 38, .64) !important;
+}
+#admin .adminfoot {
+  color: #b2c4d8;
+}
