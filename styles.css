@@ -913,3 +913,166 @@ footer {
   transform:translate3d(0,34px,0) scale(.965);
   filter:blur(7px);
 }
+
+
+/* =========================================
+   NEO x KARMA-STYLE CINEMATIC MOTION PASS
+   ========================================= */
+@keyframes neo-ambient-drift {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(34px,-22px,0) scale(1.08); }
+}
+@keyframes neo-category-in {
+  0% { opacity:0; transform:translate3d(0,34px,0) scale(.985); filter:blur(7px); }
+  100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@keyframes neo-line-grow {
+  from { transform:scaleX(0); opacity:.2; }
+  to { transform:scaleX(1); opacity:1; }
+}
+@keyframes neo-card-glint {
+  0% { transform:translateX(-130%) skewX(-18deg); }
+  100% { transform:translateX(230%) skewX(-18deg); }
+}
+#site::after {
+  animation:neo-ambient-drift 15s ease-in-out infinite;
+}
+.hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:420px;height:420px;right:2%;top:8%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(116,72,190,.18),rgba(40,180,190,.07) 38%,transparent 70%);
+  filter:blur(26px);
+  animation:neo-ambient-drift 12s ease-in-out infinite;
+}
+.site-nav-link {
+  position:relative;
+  isolation:isolate;
+  transition:color .3s ease,background .3s ease,transform .3s ease;
+}
+.site-nav-link:hover { transform:translateY(-2px); }
+.site-nav-link.active { color:#fff; }
+.plan-tabs {
+  position:relative;
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:7px;
+  border:1px solid rgba(190,150,230,.16);
+  border-radius:999px;
+  background:rgba(10,8,16,.58);
+  backdrop-filter:blur(16px);
+  width:max-content;max-width:100%;
+  margin:0 0 34px;
+}
+.plan-tab {
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:12px;
+  padding:11px 16px;border-radius:999px;
+  color:#aaa0b8;font-size:11px;
+  transition:color .3s ease,transform .3s ease;
+}
+.plan-tab:hover { color:#fff;transform:translateY(-1px); }
+.plan-tab.active { color:#fff; }
+.plan-tab-indicator {
+  position:absolute;z-index:0;left:7px;top:7px;
+  border-radius:999px;
+  background:linear-gradient(120deg,#7436bd,#a855f7);
+  box-shadow:0 4px 22px rgba(168,85,247,.32),inset 0 1px rgba(255,255,255,.2);
+  transition:transform .55s cubic-bezier(.2,.85,.2,1),width .45s cubic-bezier(.2,.85,.2,1),height .45s ease;
+}
+.plan-category {
+  position:relative;
+  margin:0 0 48px;
+  padding:25px 0 8px;
+  border-top:1px solid rgba(205,170,235,.13);
+}
+.plan-category-heading {
+  display:flex;align-items:center;gap:18px;
+  margin:0 0 22px;
+}
+.plan-category-heading>span {
+  color:#b78be0;font-size:9px;letter-spacing:.2em;font-weight:800;
+}
+.plan-category-heading h3 {
+  position:relative;margin:0;
+  font:600 clamp(22px,3vw,30px) "Space Grotesk";
+  letter-spacing:-.045em;
+}
+.plan-category-heading h3::after {
+  content:"";position:absolute;left:0;bottom:-8px;
+  width:100%;height:2px;transform-origin:left;
+  background:linear-gradient(90deg,#a855f7,transparent);
+}
+.plan-category.is-visible .plan-category-heading h3::after {
+  animation:neo-line-grow .75s .15s both;
+}
+.plan-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.plan-card {
+  position:relative;overflow:hidden;
+  min-height:210px;padding:22px;
+  border:1px solid rgba(190,150,230,.16);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(31,23,44,.9),rgba(13,10,20,.94));
+  box-shadow:0 12px 35px rgba(0,0,0,.13);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease,background .35s ease;
+}
+.plan-card::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:0;background:radial-gradient(280px circle at var(--card-x,50%) var(--card-y,0%),rgba(168,85,247,.17),transparent 68%);
+  transition:opacity .35s ease;
+}
+.plan-card::after {
+  content:"";position:absolute;top:-20%;left:0;width:28%;height:140%;
+  opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+}
+.plan-card:hover {
+  transform:translateY(-9px) scale(1.012);
+  border-color:rgba(190,130,245,.65);
+  box-shadow:0 22px 55px rgba(95,48,145,.2);
+}
+.plan-card:hover::before { opacity:1; }
+.plan-card:hover::after { opacity:1;animation:neo-card-glint .9s ease; }
+.plan-card-top {display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:25px;}
+.plan-index {color:#c69ae9;font:700 11px "Space Grotesk";letter-spacing:.14em;}
+.plan-price {color:#bcb0c8;font-size:10px;}
+.plan-card h3 {position:relative;font:600 21px "Space Grotesk";margin:0 0 9px;letter-spacing:-.035em;}
+.plan-card p {position:relative;color:#aaa1b8;font-size:12px;line-height:1.75;min-height:42px;}
+.plan-contact {position:relative;display:inline-flex;gap:12px;align-items:center;margin-top:13px;color:#d8b4fe;font-size:11px;font-weight:700;}
+.plan-contact span {transition:transform .25s ease;}
+.plan-contact:hover span {transform:translate(4px,-3px);}
+.plan-category.is-visible .plan-card.is-visible {
+  animation:neo-category-in .8s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:var(--card-delay,0ms);
+}
+.plan-tabs.reveal-on-scroll.is-visible,
+.plan-category.reveal-on-scroll.is-visible {
+  animation:neo-category-in .85s cubic-bezier(.16,1,.3,1) both;
+}
+#work .heading.is-visible,
+#services .heading.is-visible,
+.about > *.is-visible,
+.contact .section > *.is-visible {
+  animation:neo-category-in .8s cubic-bezier(.16,1,.3,1) both;
+}
+#projects .card.is-visible {
+  animation:neo-category-in .8s cubic-bezier(.16,1,.3,1) both;
+}
+@media(max-width:800px) {
+  .plan-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px) {
+  .plan-tabs {width:100%;border-radius:16px;gap:4px;}
+  .plan-tab {padding:10px 11px;font-size:10px;gap:6px;}
+  .plan-grid {grid-template-columns:1fr;}
+  .plan-card {min-height:0;}
+  .hero::after {width:280px;height:280px;right:-20%;top:4%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #site::after,.hero::after {animation:none;}
+  .plan-card:hover {transform:none;}
+  .plan-card:hover::after {animation:none;}
+}
