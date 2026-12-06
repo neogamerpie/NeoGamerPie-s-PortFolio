@@ -2186,3 +2186,13 @@ body::before{
 #site .btn:hover,#site .contact form .btn{
   box-shadow:0 9px 28px rgba(34,211,238,.16)!important;
 }
+
+
+/* Fix: align the sliding Services tab indicator to the measured tab box */
+#site .plan-tabs { position:relative!important; }
+#site .plan-tabs > .plan-tab-indicator {
+  left:0!important;
+  top:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
